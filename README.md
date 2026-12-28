@@ -43,6 +43,7 @@ L'appli fonctionne **hors connexion** une fois ouverte une première fois (sauf 
 | `oriole_baltimore.webp` | oriole de Baltimore posé sur le cadre du QR code (menu ☰, « Partager l'appli ») : photo d'Aurélien, détourée et légèrement stylisée. Seule cette version retouchée est dans le dépôt, pas la photo d'origine ; pour la remplacer, garder le même nom et la même taille (≈ 158 × 270 px, fond transparent). L'oiseau en vol de l'easter egg (5 clics sur le phare) est un dessin dans `js/appli.js` (`BIRD_SVG`) |
 | `manifest.webmanifest` | raccourci sur l'écran d'accueil du téléphone |
 | `docs/Guide_utilisation.pdf` | guide d'utilisation (l'appli, puis l'éditeur pour proposer une correction) : à partager, et lié dans le menu ☰ (appli, éditeur, historique) |
+| `docs/guide/` | sources du guide : `guide.html` (texte et mise en page), `img/` (captures), `captures.js` (refait les captures sur une copie locale du site), `build.js` (produit le PDF avec la version de `js/version.js`) — `node docs/guide/captures.js` puis `node docs/guide/build.js` (Playwright) |
 | `scripts/verifier_listes.py` | vérification des listes (voir « Vérifier les listes ») |
 
 ## Les listes
