@@ -508,8 +508,9 @@
     timer = setTimeout(finish, 8000);
   }
 
-  // ---------- Alerte : message prêt à coller dans le groupe Telegram / WhatsApp ----------
-  // Aucun lien de groupe n'est publié : l'appli copie le message et ouvre l'appli de messagerie, l'utilisateur choisit le groupe.
+  // ---------- Alerte : message prêt à coller dans le bon groupe de la communauté WhatsApp « Ouessant Bird News » ----------
+  // (canal « telegram » des listes → groupe « Méga Ouessant », « whatsapp » → « Ouessant alerte » : les valeurs des listes ne changent pas)
+  // Aucun lien de groupe n'est publié : l'appli copie le message et ouvre WhatsApp, l'utilisateur choisit le groupe que l'appli lui indique.
   function alertParts(b, fix){
     let place = null, pos = null, url = null;
     if (fix){
@@ -531,13 +532,12 @@
     if (fix && !onIsland(fix)){ box.innerHTML = `<p class="astat bad" role="alert">${esc(T('alertOff'))}</p>`; return; }
     const { head, url, text } = alertParts(b, fix);
     const wa = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
-    const open = kind === 'whatsapp' ? wa
-      : url ? 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(head) : 'https://t.me/';
-    // Telegram = espèces rares ; mais un oiseau qui stationne depuis plusieurs jours s'annonce sur WhatsApp : bulle pour l'y envoyer quand même
+    // « Méga Ouessant » = espèces rares ; mais un oiseau qui stationne depuis plusieurs jours s'annonce dans « Ouessant alerte » : bulle pour le rappeler
     const stay = kind === 'telegram' ? `<div class="astay" role="note"><p>${esc(T('stayQ'))}</p><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(T('stayWa'))}</a></div>` : '';
     box.innerHTML = `<p class="astat" aria-live="polite"></p>
       <textarea class="atext" readonly rows="${text.split('\n').length + 1}" aria-label="${esc(T('alertHint'))}">${esc(text)}</textarea>
-      <div class="actions"><a href="${esc(open)}" target="_blank" rel="noopener">${esc(T(kind === 'whatsapp' ? 'openWhatsapp' : 'openTelegram'))}</a><button type="button" data-acopy>${esc(T('copy'))}</button></div>${stay}`;
+      <p class="agroup">${esc(T('alertGroup')(T('channels')[kind]))}</p>
+      <div class="actions"><a href="${esc(wa)}" target="_blank" rel="noopener">${esc(T('openWhatsapp'))}</a><button type="button" data-acopy>${esc(T('copy'))}</button></div>${stay}`;
     const st = box.querySelector('.astat');
     const done = () => { st.textContent = T('alertCopied'); };
     const bad = () => { st.textContent = T('alertCopyFail'); };
@@ -642,7 +642,7 @@
 
   // ---------- Phare (js/phare.js) et menu ☰ (js/menu.js) : la bulle de première visite se ferme dès qu'on y touche ----------
   PHARE.onClick = hideTip; MENU.onOpen = hideTip;
-  PHARE.eggBird = () => {   // œuf de Pâques : une espèce au hasard parmi celles à annoncer sur Telegram (pas les sous-espèces)
+  PHARE.eggBird = () => {   // œuf de Pâques : une espèce au hasard parmi celles à annoncer dans « Méga Ouessant » (pas les sous-espèces)
     const rares = birds.filter(b => canalKind(b[K_CANAL]) === 'telegram' && !isSsp(b));
     return rares.length ? mainName(rares[Math.floor(Math.random() * rares.length)]) : null;
   };

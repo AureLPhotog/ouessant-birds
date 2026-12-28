@@ -69,7 +69,7 @@
     "Enregistrer": "Save", "Fermer": "Close", "Revenir à l'original": "Revert to original", "Dupliquer": "Duplicate", "Supprimer": "Delete",
     "Enregistrer quand même": "Save anyway",
     "— choisir —": "— choose —",
-    "Alerte Telegram": "Telegram alert", "Alerte WhatsApp": "WhatsApp alert", "Pas d'alerte": "No alert",
+    "Pas d'alerte": "No alert",
     "espèce": "species", "sous-espèce": "subspecies",
     "Je suis sur place : envoyer ma position GPS": "I am on site: send my GPS position",
     "Placer le point": "Place the point", "Choisir les carrés": "Pick squares", "Toucher la carte pour": "Tap the map to",

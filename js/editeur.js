@@ -12,7 +12,7 @@
 
   // ---------- Champs propres à l'appli Ouessant : menus déroulants et grille des carrés ----------
   const FIELD_CONFIG = {
-    'Proposition de Canal de Diffusion Ouessant': { type: 'select', options: [['Télégram', 'Alerte Telegram'], ['Whatsapp', 'Alerte WhatsApp'], ["Pas d'annonce", "Pas d'alerte"]] },
+    'Proposition de Canal de Diffusion Ouessant': { type: 'select', options: [['Télégram', 'Méga Ouessant'], ['Whatsapp', 'Ouessant alerte'], ["Pas d'annonce", "Pas d'alerte"]] },
     'Type de taxon': { type: 'select', options: [['espèce', 'espèce'], ['sous-espèce', 'sous-espèce']] },
     // pourquoi l'espèce est sur ce canal, et d'où vient l'oiseau s'il est erratique (affichés dans l'appli quand on touche le nom) ;
     // mêmes valeurs que la traduction anglaise de js/textes.js
