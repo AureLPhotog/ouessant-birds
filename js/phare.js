@@ -16,7 +16,7 @@
   const T = k => I18N[lang()][k];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = id => document.getElementById(id);
-  // Couleurs des canaux : WhatsApp en vert, Telegram en bleu, pas d'annonce en gris ; palette adaptée au daltonisme
+  // Couleurs des canaux : Ouessant alerte en vert, Méga Ouessant en bleu, pas d'annonce en gris ; palette adaptée au daltonisme
   // (couleurs d'Okabe & Ito, distinguables par la plupart des daltoniens). L'appli s'en sert aussi (OuessantPhare.PALETTES).
   const PALETTES = {
     std: { telegram: '#2A9FD8', whatsapp: '#25A244', none: '#8A949A', sq: '214,40,40', verified: '#D62828', proposed: '#1F7A5A', user: '#2B7BE4', num: '#1F3A4D' },
@@ -126,17 +126,7 @@
       if (P.x < exitX + 10 && t < T1 + T2 + 0.5) requestAnimationFrame(frame); else bird.remove();
     })(performance.now());
   }
-  const GROUP_URL = 'https://chat.whatsapp.com/Dev158f45VTCriqkYm2igt';   // groupe WhatsApp « Ouessant Outragée, Ouessant brisée mais Ouessant libérée » (lien d'invitation public, voulu par le propriétaire)
-  // invitation affichée ou non : page Administration → reglages.json (groupe : oui / non ; groupeFin : dernier jour, '' = sans fin)
-  const GROUPE_FIN = '2026-11-01';   // par défaut, si reglages.json ne dit rien (la même date que dans js/admin.js)
-  let groupeReg = null;
-  function groupeOn(){
-    if (!groupeReg) groupeReg = (location.protocol === 'file:' ? Promise.reject() : fetch('reglages.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()))
-      .then(j => ({ on: j.groupe !== false, fin: typeof j.groupeFin === 'string' ? j.groupeFin : GROUPE_FIN }), () => ({ on: true, fin: GROUPE_FIN }));
-    return groupeReg.then(g => { if (!g.on) return false; if (!g.fin) return true;
-      const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return today <= g.fin; });
-  }
-  // l'oiseau annoncé : une espèce au hasard parmi celles à annoncer sur Telegram (pas les sous-espèces)
+  // l'oiseau annoncé : une espèce au hasard parmi celles à annoncer dans « Méga Ouessant » (pas les sous-espèces)
   let eggList = null;
   function eggPick(){
     if (API.eggBird) return Promise.resolve(API.eggBird());
@@ -154,19 +144,9 @@
       const ferns = btn.querySelector('.egg-ferns'); setTimeout(() => ferns.remove(), 4300);
       flyBird(btn);
     }
-    Promise.all([eggPick(), groupeOn()]).then(([name, groupe]) => {
-      // avec l'invitation au groupe WhatsApp, le message reste affiché jusqu'à ✕ ou Échap ; sans, il part seul au bout de 4,5 s
-      document.querySelectorAll('.egg-toast').forEach(o => o.remove());
-      const t = document.createElement('div'); t.className = 'egg-toast'; t.setAttribute('role', 'status'); t.setAttribute('data-notr', '');
-      t.innerHTML = `<button type="button" class="egg-x" aria-label="${esc(T('eggClose'))}" title="${esc(T('eggClose'))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
-        + `<p>${esc(name ? T('egg')(name) : T('eggNone'))}</p>`
-        + (groupe ? `<p class="egg-join-t">${esc(T('eggJoin'))}</p><a class="egg-join" href="${GROUP_URL}" target="_blank" rel="noopener">${esc(T('eggJoinBtn'))}</a>` : '');
-      const close = () => { t.remove(); document.removeEventListener('keydown', esc_); };
-      const esc_ = e => { if (e.key === 'Escape') close(); };
-      t.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.egg-x')) close(); });
-      document.addEventListener('keydown', esc_);
-      document.body.appendChild(t);
-      if (!groupe) setTimeout(close, 4500);
+    eggPick().then(name => {
+      const t = document.createElement('div'); t.className = 'egg-toast'; t.setAttribute('role', 'status');
+      t.textContent = name ? T('egg')(name) : T('eggNone'); document.body.appendChild(t); setTimeout(() => t.remove(), 4500);
     });
   }
   const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=48.4568&longitude=-5.0975'
@@ -207,10 +187,12 @@
   }
   // le panneau du phare ne sert qu'à la météo et aux règles de canal (partage, version et informations légales : menu ☰)
   function renderPhare(){
-    const canaux = [['telegram', 'cTelegram'], ['whatsapp', 'cWhatsapp'], ['whatsapp', 'cChat'], ['none', 'cNone']]
-      .map(([k, t]) => `<li><span class="dot" style="background:${CHANNEL_COLORS[k]}"></span><span>${T(t)}</span></li>`).join('');
+    // groupes de la communauté WhatsApp « Ouessant Bird News » : d'abord ceux des oiseaux (couleur du canal), puis les autres (pastille vide)
+    const canaux = [['telegram', 'cTelegram'], ['whatsapp', 'cWhatsapp'], ['none', 'cNone']]
+      .map(([k, t]) => `<li><span class="dot" style="background:${CHANNEL_COLORS[k]}"></span><span>${T(t)}</span></li>`).join('')
+      + ['cOther', 'cLost', 'cChat', 'cNews'].map((t, i) => `<li class="pp-other${i ? '' : ' pp-sep'}"><span class="dot"></span><span>${T(t)}</span></li>`).join('');
     $('pharePanel').innerHTML = `<div class="pp-sec"><h2 class="pp-h">${esc(T('wTitle'))}</h2>${wxHtml()}</div>
-      <div class="pp-sec"><h2 class="pp-h">${esc(T('cTitle'))}</h2><ul class="pp-canaux">${canaux}</ul><button type="button" class="link pp-rule" data-ph="rule">${esc(T('ruleBtn'))}</button></div>`;
+      <div class="pp-sec"><h2 class="pp-h">${esc(T('cTitle'))}</h2><p class="pp-intro">${esc(T('cIntro'))}</p><ul class="pp-canaux">${canaux}</ul><button type="button" class="link pp-rule" data-ph="rule">${esc(T('ruleBtn'))}</button></div>`;
   }
   function openPhare(open){
     $('pharePanel').hidden = !open; $('phareBtn').setAttribute('aria-expanded', String(open));
