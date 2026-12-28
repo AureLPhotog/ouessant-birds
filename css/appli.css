@@ -216,7 +216,8 @@ a.sbtn{display:inline-block;text-decoration:none;text-align:center}
 .az-bubble{position:fixed;z-index:7;top:50%;left:50%;transform:translate(-50%,-50%);width:4.2rem;height:4.2rem;display:grid;place-items:center;border-radius:16px;
   background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--paper);font:700 2.2rem/1 var(--sans);pointer-events:none}
 .az-bubble[hidden]{display:none}
-/* Alerte Telegram : bulle « l'oiseau stationne depuis plusieurs jours ? » pour l'envoyer sur WhatsApp quand même */
+/* Méga Ouessant : bulle « l'oiseau stationne depuis plusieurs jours ? » pour l'annoncer plutôt dans Ouessant alerte */
+.agroup{margin:.35rem 0 0;font-size:.86rem;font-weight:600;color:var(--ink)}
 .astay{position:relative;margin-top:.75rem;padding:.6rem .75rem;border-radius:12px;border:1px solid color-mix(in srgb,#25D366 45%,var(--line));
   background:color-mix(in srgb,#25D366 10%,var(--paper));display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
 .astay::before{content:"";position:absolute;top:-7px;left:1.4rem;width:12px;height:12px;transform:rotate(45deg);

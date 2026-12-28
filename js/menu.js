@@ -170,7 +170,7 @@
     panel.hidden = false; cBtn.setAttribute('aria-expanded', 'true');
     if (tpl && (!msg.value.trim() || msg.value === msg.dataset.tpl)){ msg.value = tpl; msg.dataset.tpl = tpl; }
     panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    if (tpl) setTimeout(() => { const i = msg.value.indexOf('\n') + 1, j = msg.value.indexOf('\n', i); msg.focus({ preventScroll: true }); try { msg.setSelectionRange(j > 0 ? j : msg.value.length, j > 0 ? j : msg.value.length); } catch (_) {} }, 450);   // curseur après « Telegram : »
+    if (tpl) setTimeout(() => { const i = msg.value.indexOf('\n') + 1, j = msg.value.indexOf('\n', i); msg.focus({ preventScroll: true }); try { msg.setSelectionRange(j > 0 ? j : msg.value.length, j > 0 ? j : msg.value.length); } catch (_) {} }, 450);   // curseur après « Méga Ouessant : »
   }
   window.addEventListener('ouessant-contact', e => contact(String(e.detail || '')));
   // à l'ouverture : on montre la zone, sans ouvrir le clavier (il s'ouvre quand on touche le champ)

@@ -2,10 +2,10 @@
 
 Petite appli web pour les observateurs d'oiseaux à Ouessant :
 
-- **Oiseaux** : sur quel canal annoncer une observation (Alerte Telegram, Alerte WhatsApp, Pas d'alerte). Toucher le canal prépare le **message d'alerte** (voir plus bas). Un filtre de canal (Telegram, WhatsApp, Pas d'alerte) affiche en dessous un rappel discret de son usage habituel (rien pour « Toutes »). Sur la liste complète, un **rail de lettres** à droite permet d'y glisser le doigt pour passer directement d'une lettre à l'autre (aussi dans **Lieux**) ;
+- **Oiseaux** : dans quel groupe de la communauté WhatsApp « Ouessant Bird News » annoncer une observation (Méga Ouessant, Ouessant alerte, Pas d'alerte ; depuis la 6.13, Telegram n'est plus utilisé). Toucher le canal prépare le **message d'alerte** (voir plus bas). Un filtre de canal (Méga Ouessant, Ouessant alerte, Pas d'alerte) affiche en dessous un rappel discret de son usage habituel (rien pour « Toutes »). Sur la liste complète, un **rail de lettres** à droite permet d'y glisser le doigt pour passer directement d'une lettre à l'autre (aussi dans **Lieux**) ;
 - **Lieux** : coordonnées GPS indicatives des lieux-dits de l'île, avec un aperçu de la carte ;
 - **Où suis-je ?** : les lieux-dits les plus proches de sa position (de 3 à 10, au choix avec le curseur). Toucher un lieu-dit ouvre Google Maps sur son point GPS. Un bouton **Partager ma position** prépare un message (coordonnées, lien Google Maps, lieu-dit le plus proche) ;
-- **le phare** (en haut à gauche) : météo du jour à Ouessant et rappel « Quel canal ? » (Telegram : raretés à l'échelle nationale ; WhatsApp : raretés locales, espèces peu communes sur l'île et suivi des raretés déjà annoncées ; WhatsApp après 20 h : objets perdus et discussions hors oiseaux ; rien : espèces communes ou nicheuses). Le partage (QR code), la version et les informations légales sont dans le menu ☰.
+- **le phare** (en haut à gauche) : météo du jour à Ouessant et rappel « Quel groupe ? » de la communauté WhatsApp « Ouessant Bird News » (Méga Ouessant : raretés à l'échelle nationale ; Ouessant alerte : raretés locales, espèces peu communes sur l'île et suivi des raretés déjà annoncées ; rien : espèces communes ou nicheuses ; puis les autres groupes : Autres taxons, Objets perdus, Blabla Ouessant, Annonces). Le partage (QR code), la version et les informations légales sont dans le menu ☰.
 - **dans le menu ☰** : le guide d'utilisation (PDF), **« Une question, un retour ? »** (le formulaire se déplie dans le menu, depuis la 6.3 ; message anonyme, envoyé par le formulaire Google des propositions, dans le seul champ commentaire ; la page Administration le range dans l'onglet **Messages**) et l'**éditeur des listes** (ouvert aussi par le crayon ✎ d'une espèce, « Proposer une meilleure position » d'un lieu-dit, ou « Proposer un nouvel oiseau / lieu-dit »).
 
 En ligne : <https://aurelphotog.github.io/ouessant-birds/>
@@ -24,7 +24,7 @@ L'appli fonctionne **hors connexion** une fois ouverte une première fois (sauf 
 | `ouessant_birds.json` | **liste des oiseaux** et canal d'annonce de chacun |
 | `archives/` | **listes des oiseaux des années passées** (`ouessant_birds_2026.json`…) et sauvegardes, gérées depuis la page Administration (voir « Listes des oiseaux par année ») |
 | `lieux_ouessant.json` | **liste des lieux-dits** et leurs coordonnées |
-| `reglages.json` | réglages de l'admin : verrou des espèces « Verrouillée », champs modifiables par les visiteurs (canal seulement / tous), version « groupe WhatsApp » de l'œuf de Pâques (`groupe`, `groupeDe`, `groupeA`, `groupeOiseau`, `groupeFin`), modifiés depuis la page Administration |
+| `reglages.json` | réglages de l'admin : verrou des espèces « Verrouillée », champs modifiables par les visiteurs (canal seulement / tous), modifiés depuis la page Administration |
 | `version_listes.json` | numéro de version des listes (`{"app": "4.0", "rev": 2}` → affiché « v4.0.2 »), mis à jour par l'éditeur à chaque enregistrement |
 | `css/polices.css`, `polices/` | polices Spectral et Public Sans hébergées avec l'appli (licence SIL OFL 1.1, voir `polices/LICENCES.txt`) : plus d'appel à Google Fonts |
 | `css/commun.css` | couleurs (clair, sombre, daltonisme) et bases, partagées par l'appli et l'éditeur |
@@ -63,13 +63,7 @@ Le phare de l'en-tête fonctionne avec `js/phare.js` (styles : `css/phare.css`),
 son bouton (image, pastille, panneau vide) est écrit dans chaque page, juste après le bouton ☰, pour être là dès l'affichage
 (il y remplace l'ancien phare « retour à l'appli » ; on revient à l'appli par le menu ☰) : pastille de vent, panneau météo et
 « Quel canal ? », phare éteint hors connexion, œuf de Pâques (l'oiseau est pris dans la liste de l'appli, ailleurs dans
-`ouessant_birds.json`). Depuis la 6.11, une version « groupe WhatsApp » de l'œuf de Pâques : aux heures choisies (par défaut de 22 h à minuit, heure du
-téléphone), c'est l'oiseau choisi qui passe (par défaut « Le troglobite ») et le message invite à rejoindre le groupe WhatsApp
-« Ouessant Outragée, Ouessant brisée mais Ouessant libérée » (bouton « Rejoindre le groupe », lien `GROUP_URL` dans `js/phare.js`) ;
-il reste affiché jusqu'à ✕ ou Échap. Le reste du temps, l'œuf de Pâques habituel (une espèce Telegram au hasard, message de 4,5 s).
-Réglage dans la page Administration (panneau « Œuf de Pâques du phare »), enregistré dans `reglages.json` : `groupe` (oui / non),
-`groupeDe` / `groupeA` (plage horaire, peut passer minuit, les deux vides = toute la journée), `groupeOiseau`, `groupeFin`
-(dernier jour, `''` = sans fin ; par défaut le 1er novembre 2026). La bulle « Touche le phare » de première visite reste propre à l'appli. Les couleurs des canaux
+`ouessant_birds.json` : une espèce « Méga Ouessant » au hasard, message de 4,5 s). La bulle « Touche le phare » de première visite reste propre à l'appli. Les couleurs des canaux
 (standard et daltonisme) sont dans `js/phare.js` (`OuessantPhare.PALETTES`), l'appli s'en sert aussi.
 Les CSP de l'éditeur et de l'historique autorisent donc `https://api.open-meteo.com`.
 
@@ -111,7 +105,8 @@ d'un coup, un simple résumé (« 416 espèces modifiées d'un coup : Raison du 
  "Type de taxon": "espèce", "Proposition de Canal de Diffusion Ouessant": "Télégram"}
 ```
 
-- **Canal** : `Télégram`, `Whatsapp` ou `Pas d'annonce` (l'appli les affiche « Alerte Telegram », « Alerte WhatsApp », « Pas d'alerte »).
+- **Canal** : `Télégram`, `Whatsapp` ou `Pas d'annonce`. Depuis la 6.13, l'appli les affiche « Méga Ouessant », « Ouessant alerte », « Pas d'alerte » :
+  les noms des groupes de la communauté WhatsApp « Ouessant Bird News ». Les valeurs des listes, de l'éditeur et du formulaire Google n'ont pas changé.
 - **Type de taxon** : `espèce` ou `sous-espèce`.
 - **Raison du canal** : pourquoi l'espèce est sur ce canal, une valeur parmi `Nicheur sur l'île`, `Commun sur l'île (migrateur ou hivernant)`,
   `Commun au large (oiseau marin)`, `Peu commun sur l'île`, `Rareté locale`, `Échappé de captivité`, `Méga pour l'île`, `Rareté nationale`, `Méga national`.
@@ -150,7 +145,7 @@ La position affichée dépend de `precision_m` et `verifie` :
 
 ## Le message d'alerte
 
-Sur une espèce « Alerte Telegram » ou « Alerte WhatsApp », toucher le canal :
+Sur une espèce « Méga Ouessant » ou « Ouessant alerte », toucher le canal :
 
 1. l'appli relève la position GPS (elle suit le GPS jusqu'à 8 secondes et garde le relevé le plus précis) ;
 2. elle prépare ce message et le **copie** :
@@ -160,9 +155,9 @@ Sur une espèce « Alerte Telegram » ou « Alerte WhatsApp », toucher le canal
    Lieu-dit le plus proche : Pointe de Pern
    https://www.google.com/maps?q=48.450200,-5.139000
    ```
-3. un bouton « Ouvrir WhatsApp » ou « Ouvrir Telegram » ouvre l'appli de messagerie : l'utilisateur choisit lui-même le groupe et colle le message. **Aucun lien de groupe n'est publié dans l'appli.**
-4. pour une espèce « Alerte Telegram », une **bulle** rappelle qu'un oiseau qui **stationne depuis plusieurs jours** s'annonce plutôt
-   sur WhatsApp, même s'il est très rare, avec un bouton **Envoyer sur WhatsApp** (même message).
+3. l'appli indique le groupe à choisir (« Dans WhatsApp, choisis le groupe « Méga Ouessant » ») et un bouton « Ouvrir WhatsApp » ouvre WhatsApp avec le message : l'utilisateur choisit lui-même le groupe. **Aucun lien de groupe n'est publié dans l'appli.**
+4. pour une espèce « Méga Ouessant », une **bulle** rappelle qu'un oiseau qui **stationne depuis plusieurs jours** s'annonce plutôt
+   dans « Ouessant alerte », même s'il est très rare, avec un bouton **Envoyer dans Ouessant alerte** (même message).
 
 Cas particuliers : hors de l'île, l'appli prévient qu'on ne peut pas signaler l'oiseau ; si le GPS est indisponible, le
 message ne contient que l'espèce ; si la précision dépasse 1900 m, l'appli explique que la position exacte n'est pas
@@ -282,7 +277,7 @@ La première archive (2026) sera créée en janvier 2027. Les lieux-dits, eux, n
   « Valider quand même » reste possible. Une proposition qui touche au verrou lui-même est signalée « change le verrou ».
 
 **Ce que les visiteurs peuvent modifier (oiseaux)** : deux réglages pour tout le monde, dans la page Administration, enregistrés dans
-`reglages.json` (`{"verrou": true, "champs": "canal", "groupe": true, "groupeFin": "2026-11-01", "groupeDe": "22:00", "groupeA": "00:00", "groupeOiseau": "Le troglobite"}` par défaut) :
+`reglages.json` (`{"verrou": true, "champs": "canal"}` par défaut) :
 - **`verrou`** : `true` = les espèces marquées « Verrouillée » ont un cadenas, aucune proposition ; `false` = elles suivent la règle
   des autres (pratique au lancement de l'appli) ;
 - **`champs`** : `"canal"` (fonctionnement normal) = sur une espèce **déjà dans la liste**, un visiteur ne peut proposer **qu'un autre
