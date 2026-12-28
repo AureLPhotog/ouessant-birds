@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Guide d'utilisation (docs/Guide_utilisation.pdf) : 3 pages pour l'appli, 2 pour l'éditeur.
+     Captures : node docs/guide/captures.js · PDF : node docs/guide/build.js (la version vient de js/version.js). -->
+<title>Guide d'utilisation · Oiseaux d'Ouessant</title>
+<link rel="stylesheet" href="../../css/polices.css">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#1B2730; --ocean:#1F3A4D; --ocean2:#2C5E7A; --granite:#5E676B; --line:#D5DBDE; --foam:#EEF2F2; --paper:#fff; --sea:#E8F1F6;
+          --sans:'Public Sans',system-ui,sans-serif; --serif:'Spectral',Georgia,serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 400 9.6pt/1.45 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h1 { font: 700 25pt/1.05 var(--serif); color: var(--ocean); margin: 0; }
+  .sub { margin: 3pt 0 0; color: var(--granite); font-size: 10.5pt; }
+  .ver { margin: 2pt 0 0; color: var(--granite); font-size: 7.8pt; }
+  .rule { border-bottom: 1.2pt solid var(--ink); margin: 8pt 0 11pt; }
+  .intro { background: var(--sea); border-left: 3pt solid var(--ocean2); padding: 8pt 10pt; margin: 0 0 12pt; }
+  h2 { font: 700 12.5pt/1.2 var(--serif); color: var(--ocean); margin: 0 0 4pt; display: flex; align-items: center; gap: 6pt; }
+  h2 .n { flex: 0 0 auto; width: 15pt; height: 15pt; border-radius: 50%; background: var(--ocean); color: #fff; font: 700 8.5pt/15pt var(--sans); text-align: center; }
+  p { margin: 0 0 5pt; }
+  ul { margin: 2pt 0 5pt; padding-left: 13pt; } li { margin: 0 0 2.5pt; }
+  .small { font-size: 8.2pt; color: var(--granite); }
+  .sec { margin: 0 0 12pt; overflow: hidden; }
+  .shot { width: 33%; border-radius: 9pt; box-shadow: 0 2pt 9pt rgba(0,0,0,.22), 0 0 0 .5pt rgba(0,0,0,.18); display: block; }
+  .shot.r { float: right; margin: 0 0 6pt 12pt; } .shot.l { float: left; margin: 0 12pt 6pt 0; }
+  .shot.w30 { width: 30%; } .shot.w26 { width: 26%; }
+  .msg { font: 400 8.6pt/1.45 ui-monospace,Menlo,Consolas,monospace; background: var(--foam); border: .6pt solid var(--line); border-radius: 5pt; padding: 6pt 8pt; margin: 4pt 0 6pt; white-space: pre; overflow: hidden; }
+  .dot { display: inline-block; width: 7pt; height: 7pt; border-radius: 50%; margin-right: 3pt; vertical-align: 0; }
+  .dot.mega { background: #2A9FD8; } .dot.alerte { background: #25A244; } .dot.none { background: #8A949A; } .dot.other { background: transparent; border: 1.4pt solid var(--granite); }
+  ul.groups { list-style: none; padding-left: 2pt; }
+  .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 4pt; }
+  .box { border: .8pt solid var(--line); border-radius: 7pt; padding: 8pt 10pt; }
+  .box h3 { font: 700 10.5pt/1.2 var(--serif); color: var(--ocean); margin: 0 0 4pt; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 12mm; text-align: center; border-top: .8pt solid var(--line); padding-top: 7pt; }
+  .foot b { color: var(--ocean); font-size: 10.5pt; }
+  .clear { clear: both; }
+</style>
+</head>
+<body>
+
+<!-- ================= Page 1 : l'appli ================= -->
+<section class="page">
+  <h1>Oiseaux d'Ouessant</h1>
+  <p class="sub">Annoncer une observation, vite et juste : le guide en deux minutes</p>
+  <p class="ver">Guide d'utilisation · version {{VERSION}} de l'appli</p>
+  <div class="rule"></div>
+  <div class="intro"><b>À quoi ça sert ?</b> Sur l'île, quand on voit un bel oiseau, il faut savoir <b>où l'annoncer</b> (dans quel groupe de la
+    communauté WhatsApp <b>« Ouessant Bird News »</b>, ou pas du tout), <b>où on se trouve exactement</b>, et <b>rédiger un message clair</b>.
+    L'appli répond aux trois en quelques touches : elle indique le bon groupe, prépare le message avec l'espèce, la position GPS, le lieu-dit
+    le plus proche et un lien Google Maps, puis ouvre WhatsApp. Gratuite, sans compte, elle fonctionne même <b>sans réseau</b> une fois ouverte
+    une première fois.</div>
+
+  <div class="sec">
+    <img class="shot r w26" src="img/app_oiseaux.png" alt="">
+    <h2><span class="n">1</span>Dans quel groupe annoncer cet oiseau ?</h2>
+    <p>Dans l'onglet <b>Oiseaux</b>, tape le nom de l'espèce : en français, en latin ou en anglais. Les fautes de frappe ne gênent pas.
+      Pour parcourir la liste, garde le doigt sur les <b>lettres à droite</b> et glisse jusqu'à la bonne.</p>
+    <ul class="groups">
+      <li><span class="dot mega"></span><b>Méga Ouessant</b> : pour les <b>raretés à l'échelle nationale</b> ;</li>
+      <li><span class="dot alerte"></span><b>Ouessant alerte</b> (oiseaux peu communs) : pour les <b>raretés locales</b>, les espèces peu communes
+        sur l'île et le <b>suivi des raretés déjà annoncées</b> (un oiseau rare qui stationne plusieurs jours : l'appli le propose) ;</li>
+      <li><span class="dot none"></span><b>Pas d'alerte</b> : espèces <b>communes</b> ou <b>nicheuses</b> à Ouessant.</li>
+    </ul>
+    <p><b>Pourquoi ce groupe ?</b> <b>Touche le nom de l'espèce</b> : une petite étiquette le dit (nicheur, rareté locale, rareté nationale,
+      méga national…, et l'origine d'un oiseau venu de loin).</p>
+    <p>Si l'espèce n'est pas dans la liste, c'est probablement une <b>première pour l'île</b> : annonce-la dans <b>Méga Ouessant</b>.</p>
+  </div>
+
+  <div class="sec">
+    <img class="shot l w26" src="img/app_alerte.png" alt="">
+    <h2><span class="n">2</span>Le message se prépare tout seul</h2>
+    <p>Touche le <b>groupe</b> sous le nom de l'espèce. L'appli relève ta position GPS, puis <b>prépare et copie</b> le message :</p>
+    <div class="msg">Aigle des steppes (Aquila nipalensis)
+GPS : 48.45020, -5.13900
+Lieu-dit le plus proche : Pointe de Pern
+https://www.google.com/maps?q=48.450200,-5.139000</div>
+    <p>L'appli te dit dans quel groupe le poster (« Dans WhatsApp, choisis le groupe <b>Méga Ouessant</b> »). Touche <b>Ouvrir WhatsApp</b>,
+      choisis ce groupe et envoie. Les liens des groupes ne sont pas dans l'appli : c'est toi qui choisis où envoyer, et rien n'est envoyé
+      automatiquement. Pour une espèce <b>Méga Ouessant</b> qui <b>stationne depuis plusieurs jours</b>, une bulle propose de l'annoncer plutôt
+      dans <b>Ouessant alerte</b>.</p>
+    <p class="small">Il faut être sur l'île d'Ouessant : sinon l'appli le dit et ne prépare pas de message.</p>
+  </div>
+</section>
+
+<!-- ================= Page 2 ================= -->
+<section class="page">
+  <div class="sec">
+    <img class="shot r" src="img/app_ousuisje.png" alt="">
+    <h2><span class="n">3</span>Où suis-je ?</h2>
+    <p>Touche <b>Me localiser</b> : l'appli donne ton carré sur la carte et les <b>lieux-dits les plus proches</b> (de 3 à 10, avec le curseur),
+      avec la distance et la direction.</p>
+    <ul>
+      <li>Toucher un lieu-dit ouvre <b>Google Maps</b> sur son point GPS.</li>
+      <li><b>Partager ma position</b> prépare un message (coordonnées, lien Maps, lieu-dit le plus proche) à envoyer à quelqu'un.</li>
+      <li>Une carte de l'île montre ta position (point bleu) et les lieux-dits numérotés.</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <img class="shot l" src="img/app_lieux.png" alt="">
+    <h2><span class="n">4</span>Les lieux-dits de l'île</h2>
+    <p>L'onglet <b>Lieux</b> liste les lieux-dits avec leurs <b>coordonnées GPS indicatives</b> : carré de la carte, latitude et longitude,
+      niveau de précision, aperçu de la carte.</p>
+    <ul>
+      <li><b>Copier</b> les coordonnées ou <b>Ouvrir dans Maps</b> ;</li>
+      <li>la carte de l'île (PDF) de l'Association Naturaliste d'Ouessant est accessible depuis cet onglet.</li>
+    </ul>
+    <p class="small">Les positions sont indicatives (souvent à ± 100 m) : à ne pas utiliser pour la sécurité ou la navigation.</p>
+  </div>
+
+</section>
+
+<!-- ================= Page 3 ================= -->
+<section class="page">
+  <div class="boxes">
+    <div class="box"><h3>Le phare et le menu ☰</h3>
+      <p>Sous le phare, le <b>vent du moment</b>. Touche le phare : <b>météo du jour</b> à Ouessant (vent, rafales, trois jours) et le rappel
+        <b>Quel groupe ?</b>, avec tous les groupes de la communauté :</p>
+      <ul class="groups">
+        <li><span class="dot mega"></span>Méga Ouessant, <span class="dot alerte"></span>Ouessant alerte, <span class="dot none"></span>Pas d'alerte ;</li>
+        <li><span class="dot other"></span><b>Autres taxons</b> (hors oiseaux), <b>Objets perdus</b>, <b>Blabla Ouessant</b> (discussions), <b>Annonces</b>.</li>
+      </ul>
+      <p>Le menu <b>☰</b>, en haut à gauche : <b>partager l'appli</b> (QR code), historique des listes, éditeur, ce guide, « Une question, un
+        retour ? », thème et couleurs, informations légales. Le phare et le menu sont les mêmes dans l'éditeur et l'historique.</p></div>
+    <div class="box"><h3>Pour s'y retrouver</h3>
+      <ul>
+        <li>Langues : <b>français</b> et <b>anglais</b> ;</li>
+        <li>thème <b>clair</b>, <b>sombre</b> ou automatique ;</li>
+        <li>couleurs adaptées au <b>daltonisme</b> ;</li>
+        <li>raccourci possible sur l'écran d'accueil du téléphone.</li>
+      </ul></div>
+    <div class="box"><h3>Pour une position précise</h3>
+      <ul>
+        <li>Autorise la <b>localisation</b> quand le navigateur le demande.</li>
+        <li>Sur Chrome (Android), choisis la position <b>exacte</b> : menu ⋮ → Paramètres → Paramètres des sites → Position → le site → Exacte.</li>
+        <li>Sors à découvert quelques secondes : dans un bâtiment, le GPS est moins précis.</li>
+      </ul></div>
+    <div class="box"><h3>Corriger ou compléter</h3>
+      <p>Une erreur, un lieu-dit mal placé, une espèce manquante ? À droite de chaque espèce, touche le <b>petit crayon ✎</b> (un <b>cadenas</b>
+        signale une espèce commune, non modifiable) ; sous chaque lieu-dit, <b>Proposer une meilleure position</b> : la proposition est
+        envoyée, vérifiée, puis intégrée à l'appli.</p>
+      <p>Ce qui a changé dans les listes, jour par jour : menu ☰, <b>Historique des listes</b>.</p>
+      <p>Une question, une idée ? Menu ☰, <b>Une question, un retour ?</b> (message anonyme)</p>
+      <p class="small">Projet libre et gratuit, sans publicité ni compte.</p></div>
+  </div>
+  <div class="foot"><b>aurelphotog.github.io/ouessant-birds</b><br><span class="small">Ouvre ce lien sur ton téléphone, ou scanne le QR code du menu ☰.</span></div>
+</section>
+
+<!-- ================= Page 4 : l'éditeur ================= -->
+<section class="page">
+  <h1>Éditeur de listes</h1>
+  <p class="sub">Corriger ou compléter les oiseaux et les lieux-dits : proposer une modification</p>
+  <p class="ver">Guide d'utilisation · version {{VERSION}} de l'appli</p>
+  <div class="rule"></div>
+  <div class="intro"><b>À quoi ça sert ?</b> Les listes de l'appli (les <b>oiseaux</b> et leur groupe d'annonce, les <b>lieux-dits</b> et leurs
+    coordonnées) évoluent : une erreur, un lieu-dit mal placé, une espèce manquante… L'éditeur permet à tout observateur de les
+    <b>corriger ou compléter depuis son téléphone</b>, sans fichier à manipuler. La proposition est ensuite <b>vérifiée</b> avant d'être
+    intégrée à l'appli.</div>
+
+  <div class="sec">
+    <img class="shot r w30" src="img/ed_oiseau.png" alt="">
+    <h2><span class="n">1</span>Ouvrir la bonne liste</h2>
+    <p>Le plus simple : dans l'appli, toucher le <b>petit crayon ✎</b> (à droite d'une espèce ; les espèces communes, marquées d'un
+      <b>cadenas</b> 🔒, ne sont pas modifiables), <b>Proposer une meilleure position</b> (sous un lieu-dit) ou <b>Proposer un nouvel oiseau /
+      lieu-dit</b>. L'éditeur s'ouvre sur la bonne liste et la bonne entrée. Pour parcourir toute la liste : menu ☰ de l'appli,
+      <b>Éditeur des listes</b> (le même menu ☰ est en haut de l'éditeur).</p>
+    <p>On peut aussi ouvrir l'éditeur directement et choisir l'onglet <b>Oiseaux</b> ou <b>Lieux</b>. Une recherche et des filtres aident à
+      retrouver une entrée.</p>
+    <p class="small">Les lignes modifiées sont repérées en <b>jaune</b>, les lignes ajoutées en <b>bleu</b>, avec un compteur « 1 modifiée ».</p>
+  </div>
+
+  <div class="sec">
+    <img class="shot l w30" src="img/ed_lieu.png" alt="">
+    <h2><span class="n">2</span>Modifier une entrée</h2>
+    <p>Toucher une ligne ouvre son formulaire. Les menus proposent les valeurs possibles (groupe d'annonce, type d'espèce…). Pour un
+      <b>oiseau déjà dans la liste</b>, on propose en général <b>un autre groupe</b> (Méga Ouessant, Ouessant alerte ou Pas d'alerte) :
+      seul ce menu s'affiche. Boutons :</p>
+    <ul>
+      <li><b>Enregistrer</b> : garde la modification, referme l'entrée et remonte en haut de la page ;</li>
+      <li><b>Fermer</b> : referme l'entrée sans rien enregistrer ;</li>
+      <li><b>Revenir à l'original</b>, <b>Dupliquer</b>, <b>Supprimer</b> (annulable) ;</li>
+      <li><b>+ Ajouter un oiseau / un lieu</b> pour une nouvelle entrée.</li>
+    </ul>
+    <p>Pour un <b>lieu-dit</b>, on choisit les carrés sur la carte et la position GPS :</p>
+    <ul>
+      <li><b>Je suis sur place : envoyer ma position GPS</b> remplit les coordonnées et la précision ;</li>
+      <li>par défaut, <b>toucher la carte place le point GPS</b> à l'endroit exact, et son carré se coche tout seul ;</li>
+      <li><b>Choisir les carrés</b> : pour cocher ou décocher d'autres carrés (un lieu-dit peut en couvrir plusieurs) ;</li>
+      <li>l'éditeur signale si le point n'est pas dans un carré sélectionné.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Page 5 ================= -->
+<section class="page">
+  <div class="sec intro" style="border-radius:0 7pt 7pt 0">
+    <h2><span class="n">3</span>Nouvel oiseau : les noms se complètent tout seuls</h2>
+    <p>Pour un <b>nouvel oiseau</b>, tape son nom <b>français ou anglais</b> : l'éditeur cherche tout seul le <b>nom scientifique</b> et le
+      <b>nom dans l'autre langue</b> (sur iNaturalist), même avec une petite <b>faute de frappe</b>. Un message indique ce qui a été trouvé.</p>
+    <ul>
+      <li>Si l'espèce n'est pas trouvée, ou s'il y a un doute entre plusieurs espèces, <b>rien n'est rempli</b> : complète à la main.</li>
+      <li><b>Vérifie toujours</b> les noms proposés avant d'enregistrer.</li>
+      <li>Le nom saisi est envoyé à iNaturalist pour cette recherche.</li>
+    </ul>
+    <p style="margin:0"><b>Écriture des noms</b> : à l'enregistrement, ils sont mis en forme automatiquement : une majuscule au premier mot,
+      puis des minuscules, sauf les noms propres (<i>Bécasseau de Baird</i>, mais <i>Bécasseau minute</i>).</p>
+  </div>
+
+  <div class="sec">
+    <img class="shot r w30" src="img/ed_envoyer.png" alt="">
+    <h2><span class="n">4</span>Envoyer sa proposition</h2>
+    <p>Toucher <b>Enregistrer</b> : l'entrée se referme et la page remonte tout en haut, où le bouton <b>Envoyer ma proposition</b> s'entoure
+      de <b>jaune</b>.</p>
+    <p>Toucher ce bouton jaune : un <b>formulaire Google</b> s'ouvre, <b>déjà rempli</b> avec les changements. Il ne reste qu'à cliquer sur
+      <b>Envoyer</b> dans ce formulaire, où l'on peut aussi ajouter un commentaire (pourquoi ce changement, d'où vient l'info).</p>
+    <p>La proposition est ensuite <b>vérifiée</b> avant d'être intégrée à l'appli.</p>
+    <p class="small">Plusieurs entrées à corriger ? <b>Enregistrer</b> chacune, puis un seul envoi avec le bouton jaune.</p>
+  </div>
+
+  <div class="boxes clear">
+    <div class="box"><h3>Pour ne rien perdre</h3>
+      <ul>
+        <li>Les modifications non envoyées sont gardées dans le navigateur : « Reprendre le brouillon » les retrouve si la page est fermée par erreur.</li>
+        <li>Changer d'onglet (Oiseaux ↔ Lieux) <b>abandonne</b> les modifications non envoyées : l'éditeur demande confirmation.</li>
+        <li>Rien n'est publié tant que la proposition n'est pas envoyée.</li>
+      </ul></div>
+    <div class="box"><h3>Bon à savoir</h3>
+      <ul>
+        <li>L'éditeur existe aussi en <b>anglais</b>, en thème <b>clair ou sombre</b>, avec des couleurs adaptées au <b>daltonisme</b>
+          (menu ☰ en haut à gauche, langue en haut à droite).</li>
+        <li>Le phare et le menu ☰ sont les mêmes que dans l'appli : le phare donne la météo et les groupes. Pour revenir à l'appli :
+          le menu ☰, ou le bouton « Revenir à l'appli » en bas de page.</li>
+      </ul></div>
+  </div>
+  <div class="foot"><b>aurelphotog.github.io/ouessant-birds</b><br><span class="small">Projet libre et gratuit.</span></div>
+</section>
+</body>
+</html>

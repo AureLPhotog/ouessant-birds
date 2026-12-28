@@ -27,7 +27,9 @@ Une fusion normale le ferait passer d'une branche à l'autre, donc :
   À chaque fusion dans `test`, le conflit sur `sw.js` se résout en `const VERSION = 'vX.Y-test';`.
 - Toute modification de l'appli (HTML, CSS, JS) augmente la version : `js/version.js` et `sw.js` (5.9 → 5.10…).
   README, script Google ou guide seuls : pas de changement de version.
-- Le guide PDF (`docs/Guide_utilisation.pdf`) indique la version de l'appli : le régénérer quand elle change.
+- Le guide PDF (`docs/Guide_utilisation.pdf`) indique la version de l'appli : le régénérer quand elle change, avec `node docs/guide/build.js`
+  (sources dans `docs/guide/` : `guide.html`, `img/`). Si l'appli a changé d'aspect ou de textes, mettre `guide.html` à jour et refaire
+  les captures avec `node docs/guide/captures.js`. (Playwright global : préfixer `NODE_PATH=$(npm root -g)`.)
 - **Historique des listes** (`historique.json`, page `historique.html`) : l'éditeur et la page Administration y ajoutent leurs changements.
   À chaque mise en ligne, juste avant le squash, régénérer le fichier depuis main : `node scripts/historique_depuis_git.js origin/main > historique.json`
   (capte les changements faits ailleurs) ; si la mise en ligne elle-même modifie une liste, le régénérer à nouveau après le push sur main
